@@ -1,0 +1,57 @@
+const clips = [
+  ['vlad','Один аватар. Три языка','00:22'],
+  ['medicine','Медицина','00:39'],
+  ['lights','Как светит фара','00:44'],
+  ['demo','Демонстрация товара','00:42'],
+  ['avatar-example','Пример цифрового аватара','00:43'],
+  ['lift','Лифт на двоих','00:22'],
+  ['wardrobe','Один гардероб, два размера','00:20'],
+  ['style','Смена образа','00:11'],
+  ['scales','Что показывают весы','00:50'],
+  ['broadway','Превращение на Бродвее','00:18'],
+  ['fishing','Рыбаки','00:29'],
+  ['finish','До финиша','00:53'],
+  ['kinder','Маленький сюрприз','00:33'],
+  ['chess','Партия среди руин','00:25'],
+  ['home','Дорога домой','00:24']
+]
+const $ = s => document.querySelector(s)
+const modal = $('dialog'), player = $('video')
+let current = 0
+clips.forEach(([file,title,length],index)=>{
+  if (!index) return
+  const b=document.createElement('button')
+  b.className='clip'
+  b.dataset.clip=index
+  b.setAttribute('aria-label','Смотреть «'+title+'», '+length)
+  b.innerHTML='<span class="still"><img src="images/'+file+'.jpg" alt="" loading="lazy"><span class="play"></span><small>'+length+'</small></span><span class="title">'+title+'</span>'
+  $(index<5?'.four':index<10?'.five':'.cinema').append(b)
+})
+function show(index){
+  current=(index+clips.length)%clips.length
+  const [file,title]=clips[current]
+  $('#clip-name').textContent=title
+  $('#count').textContent=(current+1)+' / '+clips.length
+  if(!modal.open)modal.showModal()
+  player.src='video/'+file+'.mp4'
+  player.play().catch(()=>{})
+}
+document.querySelectorAll('[data-clip]').forEach(b=>b.onclick=()=>show(Number(b.dataset.clip)))
+$('.prev').onclick=()=>show(current-1)
+$('.next').onclick=()=>show(current+1)
+$('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+modal.onclose=()=>{player.pause();player.removeAttribute('src');player.load()}
+modal.onkeydown=e=>{
+  if(e.target===player)return
+  if(e.key==='ArrowRight')show(current+1)
+  if(e.key==='ArrowLeft')show(current-1)
+}
+const menu=$('.menu'),nav=$('nav')
+function toggle(on){
+  menu.setAttribute('aria-expanded',String(on))
+  nav.classList.toggle('open',on)
+}
+menu.onclick=()=>toggle(!nav.classList.contains('open'))
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
