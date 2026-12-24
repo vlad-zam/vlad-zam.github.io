@@ -48,8 +48,13 @@ h1 em{color:var(--bronze)}
 .portrait img,.profile img,.still img{image-rendering:auto}
 .portrait img{display:block;width:100%;height:auto}
 .watch{position:absolute;top:21cqw;left:102%;width:10cqw;aspect-ratio:1;display:grid;place-items:center}
-.watch svg{position:absolute;width:100%;fill:#513d29;font:600 9px Manrope;letter-spacing:1.65px;transition:transform .65s}
-.cover:hover .watch svg{transform:rotate(22deg)}
+.watch svg{position:absolute;width:100%;fill:#513d29;font:600 9px Manrope;letter-spacing:1.65px;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+  .watch svg{animation:watch-ring-spin 12s linear infinite}
+}
+@keyframes watch-ring-spin{
+  to{transform:rotate(1turn)}
+}
 .watch .play{width:64%;height:64%;border:0}
 .caption{position:absolute;top:32.1cqw;left:93%;width:18.9cqw;line-height:1.12;font:2cqw var(--serif);letter-spacing:-.03em}
 .caption small{display:block;margin-top:.35cqw;font-size:clamp(9px,.8cqw,12px);color:#715638}
